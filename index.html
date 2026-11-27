@@ -613,7 +613,7 @@ const USERS={
   'a@touchigh.ai':{name:'Aleks Farseev',first:{en:'Aleks',zh:'Aleks'},initials:'AF',grad:'linear-gradient(135deg,#FFB07A,#C4622A)',role:{en:'Founder · Touchigh',zh:'Touchigh 创始人'}},
   'k@touchigh.ai':{name:'Kirill Lepikhin',first:{en:'Kirill',zh:'Kirill'},initials:'KL',grad:'linear-gradient(135deg,#008FF8,#006DCA)',role:{en:'Touchigh',zh:'Touchigh'}},
   'izq@touchigh.ai':{name:'IZQ',first:{en:'IZQ',zh:'IZQ'},initials:'IZ',grad:'linear-gradient(135deg,#22C55E,#0E9F6E)',role:{en:'Touchigh',zh:'Touchigh'}},
-  'admin':{name:'Admin',first:{en:'Admin',zh:'Admin'},initials:'AD',grad:'linear-gradient(135deg,#FF934D,#C4622A)',role:{en:'Touchigh',zh:'Touchigh'},password:'admin'}
+  'admin':{name:'Admin',first:{en:'Admin',zh:'Admin'},initials:'AD',grad:'linear-gradient(135deg,#FF934D,#C4622A)',role:{en:'Touchigh',zh:'Touchigh'}}
 };
 const PASSWORD='123qwe0-=';
 /* ---- account switcher: brand workspaces reachable from this login ---- */
@@ -1455,7 +1455,7 @@ function doLogin(){
   const pw=document.getElementById('lg-pass').value||'';
   const err=document.getElementById('lg-err');
   if(!USERS[em]){err.textContent=L({en:'No account found for that email.',zh:'未找到该邮箱对应的账户。'});return;}
-  if(pw!==(USERS[em].password||PASSWORD)){err.textContent=L({en:'Incorrect password. Try again.',zh:'密码不正确，请重试。'});return;}
+  if(pw!==PASSWORD){err.textContent=L({en:'Incorrect password. Try again.',zh:'密码不正确，请重试。'});return;}
   S.user=USERS[em]; S.user.email=em;
   /* default to Starter on every fresh login, so the demo always starts from the same baseline */
   S.account='exostride'; const ex=ACCOUNTS.find(a=>a.id==='exostride'); if(ex){ex.plan=DEFAULT_ACCOUNT_PLAN;ex.credits.used=38;}
